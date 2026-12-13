@@ -10,7 +10,32 @@
 
 ## About Onionz
 
-Onionz builds your own search index of onion sites over Tor, on the phone itself, and searches it with no network requests. Encrypted, no accounts, no adverts. In beta.
+Onionz finds and searches onion sites over Tor, on the phone itself, so no search company sees what you look for. In beta.
+
+### Finding
+
+- **Tor built in:** Onionz runs its own Tor connection. Orbot is not needed.
+- **Onion sites only:** Normal websites and redirects to them are blocked.
+- **Polite crawling:** Obeys robots.txt and waits between requests to each site.
+- **Several at once:** Up to six different sites at a time, four by default.
+
+### Searching
+
+- **Proper search:** Ranked results, phrases in quotes, words to leave out, and one site at a time.
+- **Saved text reader:** Read a page as text, with no images or scripts.
+- **Bookmarks:** Keep the pages you want to come back to.
+
+### Control
+
+- **Limits:** Pages per crawl from 10 to unlimited, and a storage cap from 200 MB to 10 GB.
+- **Pause any time:** The queue is kept, so you pick up where you left off.
+- **Background or not:** Off by default. Optional refresh while charging on Wi-Fi.
+
+### Privacy
+
+- **Encrypted index:** Pages, sources, queue and bookmarks are all encrypted.
+- **App lock:** Optional PIN or fingerprint.
+- **No screenshots:** Screenshots and recent-app previews are blocked.
 
 > **Please read before you download:** Some uses of Onionz can break the law. [What the law says](https://torusapps.com/law/#onionz).
 
