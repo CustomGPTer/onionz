@@ -1,0 +1,5 @@
+PASS 0.2.0-beta1 recovery archive extracted and rebuilt offline using bundled tools and signing identity.
+PASS original package com.onionz.app and signing certificate; versionCode increased to 3.
+PASS final APK/source match the recovery ZIP; ZIP CRC verified.
+PASS 41 baseline host policy/network checks, 42 parallel-crawl checks, 45 mocked-bridge UI checks, 3 production queue SQL checks, 20 native-host startup regression checks and 4 host FTS checks.
+No Android physical-device run or real Tor performance measurement was performed for this release.

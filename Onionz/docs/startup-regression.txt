@@ -1,0 +1,21 @@
+PASS startup PRAGMA consumes a scalar result: PRAGMA journal_mode=DELETE
+PASS startup PRAGMA consumes a scalar result: PRAGMA secure_delete=ON
+PASS journal uses scalar string API
+PASS secure deletion uses scalar numeric API
+PASS reproduced original execSQL failure: PRAGMA journal_mode=DELETE
+PASS reproduced original execSQL failure: PRAGMA secure_delete=ON
+PASS journal applied on first repaired open
+PASS secure deletion remains enabled
+PASS temporary storage remains in memory
+PASS existing page survives repeat initialization
+PASS FTS index works after initialization
+PASS bookmark survives repeat initialization
+PASS database integrity after initialization
+PASS journal applied on repeat open
+PASS secure deletion remains enabled
+PASS temporary storage remains in memory
+PASS existing page survives repeat initialization
+PASS FTS index works after initialization
+PASS bookmark survives repeat initialization
+PASS database integrity after initialization
+TOTAL 20 native SQLite startup checks passed. Android runtime/encryption not exercised.

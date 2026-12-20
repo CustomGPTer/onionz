@@ -1,0 +1,5 @@
+PASS FTS5 phrases, relevance, exclusion and snippets
+PASS bookmark trigger preserves index
+PASS deletion trigger removes indexed content
+PASS update trigger replaces old text
+TOTAL 4 host SQLite checks passed; not an Android SQLCipher encryption test.

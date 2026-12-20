@@ -1,0 +1,17 @@
+Verifying alignment of /workspace/scratch/a71ab18ebbc2/onionz/Onionz_0_2_0_beta1.apk (4)...
+      49 AndroidManifest.xml (OK - compressed)
+    1480 res/drawable/icon.xml (OK - compressed)
+    2039 res/xml/data_extraction_rules.xml (OK - compressed)
+    2448 resources.arsc (OK)
+    3521 classes.dex (OK - compressed)
+  450259 assets/index.html (OK - compressed)
+  466081 lib/arm64-v8a/libtor.so (OK - compressed)
+ 3592009 lib/arm64-v8a/libsqlcipher.so (OK - compressed)
+ 4624929 lib/armeabi-v7a/libtor.so (OK - compressed)
+ 7809760 lib/armeabi-v7a/libsqlcipher.so (OK - compressed)
+ 8482824 lib/x86_64/libtor.so (OK - compressed)
+11866604 lib/x86_64/libsqlcipher.so (OK - compressed)
+12971705 META-INF/ONIONZ-R.SF (OK - compressed)
+12972480 META-INF/ONIONZ-R.RSA (OK - compressed)
+12973976 META-INF/MANIFEST.MF (OK - compressed)
+Verification successful

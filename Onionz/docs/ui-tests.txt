@@ -1,0 +1,46 @@
+PASS native state populates home
+PASS no horizontal overflow search at 320px
+PASS no horizontal overflow sources at 320px
+PASS no horizontal overflow activity at 320px
+PASS no horizontal overflow settings at 320px
+PASS no horizontal overflow search at 360px
+PASS no horizontal overflow sources at 360px
+PASS no horizontal overflow activity at 360px
+PASS no horizontal overflow settings at 360px
+PASS no horizontal overflow search at 393px
+PASS no horizontal overflow sources at 393px
+PASS no horizontal overflow activity at 393px
+PASS no horizontal overflow settings at 393px
+PASS no horizontal overflow search at 600px
+PASS no horizontal overflow sources at 600px
+PASS no horizontal overflow activity at 600px
+PASS no horizontal overflow settings at 600px
+PASS no horizontal overflow search at 800px
+PASS no horizontal overflow sources at 800px
+PASS no horizontal overflow activity at 800px
+PASS no horizontal overflow settings at 800px
+PASS page slider minimum
+PASS page slider unlimited
+PASS storage slider 200
+PASS storage slider 10000
+PASS parallelism defaults to four
+PASS parallelism slider 1
+PASS parallelism slider 6
+PASS activity shows parallel work and active fetching counts
+PASS light theme
+PASS three publisher-listed source entries
+PASS multi-address add workflow
+PASS invalid source feedback
+PASS empty results state
+PASS search never starts crawling
+PASS result cards render
+PASS result HTML cannot execute
+PASS reader treats HTML as text
+PASS reader creates no image elements
+PASS reader scripts cannot execute
+PASS bookmark workflow
+PASS crawl start controls
+PASS crawl pause controls
+PASS connection indicator
+PASS no browser JavaScript errors: 
+TOTAL 45 UI checks passed

@@ -1,0 +1,18 @@
+Verifies
+Verified using v1 scheme (JAR signing): false
+Verified using v2 scheme (APK Signature Scheme v2): false
+Verified using v3 scheme (APK Signature Scheme v3): true
+Verified using v3.1 scheme (APK Signature Scheme v3.1): false
+Verified using v3.2 scheme (APK Signature Scheme v3.2): false
+Verified using v4 scheme (APK Signature Scheme v4): false
+Verified for SourceStamp: false
+Number of signers: 1
+V3.0 Signer: certificate DN: CN=Onionz Release
+V3.0 Signer: certificate SHA-256 digest: 002ff229f3c256e8326b48c4b2061f393b25949d8306c6e1e97ae3fca489d745
+V3.0 Signer: certificate SHA-1 digest: 47be489b4736f06aee08d4867b2c3db0f809ce7c
+V3.0 Signer: certificate MD5 digest: 0d6da5e40373cfdd0fd51e57b3487bed
+V3.0 Signer: key algorithm: RSA
+V3.0 Signer: key size (bits): 3072
+V3.0 Signer: public key SHA-256 digest: ebfed8a043df366ab805bcfca421a88a5e83bfc82fee8ca155865948bc6964b4
+V3.0 Signer: public key SHA-1 digest: 20ba960b457c3efc75706451368148c1b6176068
+V3.0 Signer: public key MD5 digest: 7837ac002ed87cf6ccb2922d5fef25fa

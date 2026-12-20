@@ -8,6 +8,29 @@
 
 <p align="center"><img src="screens/onionz-1.webp" width="220" alt="Onionz screen 1"> <img src="screens/onionz-2.webp" width="220" alt="Onionz screen 2"> <img src="screens/onionz-3.webp" width="220" alt="Onionz screen 3"></p>
 
+## Open source
+
+Onionz is free and open source under the [GNU GPL version 3](LICENSE), with the additional terms in [NOTICE](NOTICE). Anyone can read the code, check what it does and build it themselves.
+
+- **Source code:** the [`Onionz/`](Onionz/) folder.
+- **How it is secured:** [SECURITY.md](SECURITY.md) explains what it protects against and how.
+- **Every release is checked:** the [Verify release](../../actions/workflows/verify.yml) workflow builds Onionz from this code and confirms the published APK matches it file for file (apart from its signature).
+- **Forks are welcome,** but they must keep the credit "Based on Onionz by Jonathan Jackson – torusapps.com" in their About screen, use their own name and icon, and stay under GPL-3.0.
+- **Questions and ideas:** [Torus Apps community](https://github.com/CustomGPTer/torus-community/discussions).
+
+### Build it yourself
+
+Python 3, JDK 21 and the Android SDK (build tools 37.0.0, platform 37.2), on Linux or WSL. Make a `toolchain` folder in `Onionz` holding `jdk`, `sdk/build-tools/37.0.0`, `sdk/platforms/android-37.2` and `ecj-3.42.0.jar` (links are fine), then:
+
+```
+cd Onionz
+python3 build.py
+python3 tests/run.py
+python3 ../.github/verify_apk.py Onionz.apk Onionz_0_2_2_beta1-unsigned.apk
+```
+
+Without the private signing key in `signing/`, the build stops with an unsigned APK. The last line compares your build with an APK downloaded from torusapps.com or the Releases page.
+
 ## About Onionz
 
 Onionz finds and searches onion sites over Tor, on the phone itself, so no search company sees what you look for. In beta.

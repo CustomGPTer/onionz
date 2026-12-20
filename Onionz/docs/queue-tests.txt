@@ -1,0 +1,4 @@
+PASS busy onion service excludes its hostname, subdomains and explicit web ports
+PASS empty busy set preserves queue priority
+PASS pause resets in-flight claims without resetting completed URLs
+TOTAL 3 queue SQL checks passed; not an Android SQLCipher runtime test.

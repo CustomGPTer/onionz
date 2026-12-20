@@ -1,0 +1,87 @@
+PASS onion without scheme
+PASS normalise hostname and scheme
+PASS resolve relative links and remove fragment
+PASS onion subdomains and encoded paths
+PASS block https://example.com
+PASS block http://127.0.0.1/
+PASS block http://localhost/
+PASS block http://[::1]/
+PASS block file:///etc/passwd
+PASS block javascript:alert(1)
+PASS block data:text/html,x
+PASS block https://xao2lxsmia2edq2n5zxg6uahx6xox2t7bfjw6b5vdzsxi7ezmqob6qid.onion.example.com/
+PASS block http://u:p@xao2lxsmia2edq2n5zxg6uahx6xox2t7bfjw6b5vdzsxi7ezmqob6qid.onion
+PASS block http://xao2lxsmia2edq2n5zxg6uahx6xox2t7bfjw6b5vdzsxi7ezmqob6qid.onion:9050/
+PASS block http://abc.onion/
+PASS block http://xao2lxsmia2edq2n5zxg6uahx6xox2t7bfjw6b5vdzsxi7ezmqob6qid.onion\@example.com/
+PASS block http://xao2lxsmia2edq2n5zxg6uahx6xox2t7bfjw6b5vdzsxi7ezmqob6qid.onion/a
+b
+PASS block http://xao2lxsmia2edq2n5zxg6uahx6xox2t7bfjw6b5vdzsxi7ezmqob6qid.onion./
+PASS block http://-x.xao2lxsmia2edq2n5zxg6uahx6xox2t7bfjw6b5vdzsxi7ezmqob6qid.onion
+PASS page slider minimum 10
+PASS page slider unlimited sentinel
+PASS last finite page budget 100000
+PASS log slider default mapping
+PASS storage endpoints 200 MB and 10 GB
+PASS phrases exclusions and site filter
+PASS FTS input quoted
+PASS search syntax sanitised
+PASS robots longest rule wins
+PASS robots wildcards and anchor
+PASS robots crawl delay
+PASS bot-specific robots group
+PASS HTTP through SOCKS
+PASS SOCKS receives unresolved onion hostname; no local DNS
+PASS no cookies sent
+PASS clearnet redirects blocked before connection
+PASS relative onion redirects followed
+PASS oversized responses rejected
+PASS non-text bodies never indexed or read
+PASS cancellation blocks new connections
+PASS non-onion initial request never reaches SOCKS
+PASS Tor unavailable fails closed without direct fallback
+TOTAL 41 checks passed
+PASS all simulated pages completed at parallelism 1
+PASS bounded peak concurrency 1
+PASS no active claims remain after completion
+PASS all simulated pages completed at parallelism 4
+PASS bounded peak concurrency 4
+PASS no active claims remain after completion
+PASS parallel dispatch avoids sequential waiting on independent sites
+SIMULATED latency benchmark: 12 x 80 ms pages; sequential=1149 ms, parallel4=244 ms. Not a Tor speed measurement.
+PASS one page worker per onion service, without starving other services
+PASS page budget reserves in-flight tasks and never overshoots
+PASS unprocessed queue survives page limit
+PASS discovery continues when links arrive after the initial queue empties
+PASS parallel workers started before cancellation
+PASS pause ends the dispatcher promptly
+PASS pause requeues every unfinished URL
+PASS storage pause drains workers and preserves unfinished queue
+PASS parallelism setting can increase during a run
+PASS waiting workers do not repeatedly scan an unavailable queue
+PASS shared robots lookup result
+PASS shared robots lookup result
+PASS shared robots lookup result
+PASS shared robots lookup result
+PASS shared robots lookup result
+PASS shared robots lookup result
+PASS concurrent robots lookup fetches only once
+PASS robots failures are shared to avoid repeated slow attempts
+PASS host limiter serializes subdomains of the same onion service
+PASS per-service request-start delay retained
+PASS host-lock wait is cancellable
+PASS cancelled lock wait does not leak a permit
+PASS parallel SOCKS response
+PASS parallel SOCKS response
+PASS parallel SOCKS response
+PASS parallel SOCKS response
+PASS real client fetches distinct onion hosts concurrently through SOCKS
+PASS completed calls leave no tracking entries
+PASS parallel SOCKS requests retain unresolved onion hostnames
+PASS all test requests are in flight before pause
+PASS pause cancels and untracks every simultaneous HTTP call
+PASS HTTP client retains one active request per service across worker threads
+PASS HTTP completion releases all request gates
+PASS blocked redirect releases its host gate
+PASS blocked redirect leaves the service available to another worker
+TOTAL 42 parallel-crawl checks passed
