@@ -1,8 +1,8 @@
-Onionz 0.2.1 beta 1
+Onionz 0.2.2-beta1
 
-- Scheduled refresh now works within Android's limits: it carries on in short runs until finished and survives phone restarts, with a quiet notice when done.
-- The crawler now looks like Tor Browser to onion sites, so it no longer names the app. It still obeys robots.txt.
-- Unlock screen and notification icon fixes.
-- New opening screen, an About section in Settings and a More apps card.
+New
+- Onionz is now open source under the GNU GPL version 3. Anyone can read the code, check what it does and build it themselves: github.com/CustomGPTer/onionz
+- Settings > About Onionz shows the source code address (as text, so nothing leaves Tor) and a credit line.
+- Each release is now checked automatically against the published source, file for file.
 
-Install over your current Onionz. Don't uninstall it, or you'll lose your index.
+Nothing else has changed. This is still a test build. Install over your current Onionz to keep everything.
