@@ -1,4 +1,8 @@
-# Onionz 0.2.2-beta1
+# Onionz 0.2.3-beta1
+
+## What's new in 0.2.3-beta1
+
+Onionz now speaks German, Spanish, French, Portuguese (Brazil), Russian, Hindi and Simplified Chinese as well as English. It follows the phone's language, or the choice in Settings > Language. No other change.
 
 ## What's new in 0.2.2-beta1
 
@@ -26,7 +30,7 @@ On a phone **without Onionz**, install normally. If Onionz is **already installe
 
 ## Startup fix retained from 0.1.1-beta1
 
-Install this APK over the previous Onionz version. **Do not uninstall or clear app data.** The package and signing key are unchanged; the current versionCode is 5.
+Install this APK over the previous Onionz version. **Do not uninstall or clear app data.** The package and signing key are unchanged; the current versionCode is 6.
 
 The first build used `execSQL` for `journal_mode` and `secure_delete` PRAGMAs that return a row. Android SQLCipher rejects returned rows through that API. Both settings now use the appropriate scalar-query APIs and verify the resulting values. Encryption, existing database keys and data are retained; there is no delete/reset/plaintext fallback. A setup failure closes the database handle, and the startup screen now identifies the stage and exception details.
 
@@ -34,7 +38,7 @@ A new native-host SQLite regression reproduces the old API-contract failure and 
 
 ## Install and start
 
-1. Open `Onionz_0_2_2_beta1.apk` on your Android phone and follow Android's installation prompts.
+1. Open `Onionz_0_2_3_beta1.apk` on your Android phone and follow Android's installation prompts.
 2. Open Onionz and go to **Sources**. Three publisher-listed onion starting sources are included.
 3. Add more v3 onion addresses, one per line, if wanted. Each source can be enabled or removed.
 4. Tap **Start crawling**. Tor first connects, which can take several minutes. Keep the app open unless you enable background mode.
@@ -107,7 +111,7 @@ python3 tests/queue_claim_test.py
 
 The bundle includes JDK 21, Android SDK Build Tools 37.0.0, Android 37.2 `android.jar`, the Eclipse compiler, all pinned APK dependencies, source and signing material. No Gradle/Android Studio/network download is needed to rebuild the APK. On Windows use a Linux environment such as WSL; the bundled tools are Linux binaries. `build.py` restores executable flags commonly lost during ZIP extraction.
 
-Output: `Onionz_0_2_2_beta1.apk` (or `Onionz_0_2_2_beta1-unsigned.apk` when the private signing key is not present). Compile SDK 37; target SDK 35; minimum SDK 29. Target 35 is a deliberate baseline for this sideloaded beta; no Play Store acceptance is claimed.
+Output: `Onionz_0_2_3_beta1.apk` (or `Onionz_0_2_3_beta1-unsigned.apk` when the private signing key is not present). Compile SDK 37; target SDK 35; minimum SDK 29. Target 35 is a deliberate baseline for this sideloaded beta; no Play Store acceptance is claimed.
 
 Browser UI tests are in `tests/ui-test.cjs`. They require a separately available Node.js, Playwright and Chromium. They use a mocked Android bridge and do not test Android's native WebView or Tor. Set `ONIONZ_CHROMIUM` to an available browser binary when necessary. They write temporary screenshots under `build/ui-tests`, not into the deliverables.
 
@@ -115,6 +119,6 @@ Browser UI tests are in `tests/ui-test.cjs`. They require a separately available
 
 **Keep the PRIVATE recovery ZIP private.** `signing/Onionz_Release.p12` and `signing/password.txt` permit signing future updates. The alias is `onionz-release`; a public certificate is also included. Onionz has its own signing identity and package (`com.onionz.app`), separate from QVR.
 
-To update without losing data, retain the package and signing key and increase `versionCode`. Never replace the key just to fix a build. Preserve the Android Keystore/database format, or write and test a migration. `build.py` currently sets versionCode 5 and versionName 0.2.2-beta1; change both the manifest and build link arguments for a new release.
+To update without losing data, retain the package and signing key and increase `versionCode`. Never replace the key just to fix a build. Preserve the Android Keystore/database format, or write and test a migration. `build.py` currently sets versionCode 6 and versionName 0.2.3-beta1; change both the manifest and build link arguments for a new release.
 
 See `docs/HANDOVER.md` for implementation notes and remaining device checks. Third-party components retain their own licenses and notices in `docs` and the bundled dependency artifacts.

@@ -36,8 +36,8 @@ public final class RefreshJob extends JobService {
  }
  static void finishedNotice(Context c,int pages){try{
   if(Build.VERSION.SDK_INT>=33&&c.checkSelfPermission(android.Manifest.permission.POST_NOTIFICATIONS)!=PackageManager.PERMISSION_GRANTED)return;
-  NotificationManager nm=c.getSystemService(NotificationManager.class);nm.createNotificationChannel(new NotificationChannel("refresh","Scheduled refresh",NotificationManager.IMPORTANCE_LOW));
+  NotificationManager nm=c.getSystemService(NotificationManager.class);nm.createNotificationChannel(new NotificationChannel("refresh",Str.t(R.string.channel_refresh),NotificationManager.IMPORTANCE_LOW));
   PendingIntent open=PendingIntent.getActivity(c,2,new Intent(c,MainActivity.class),PendingIntent.FLAG_IMMUTABLE|PendingIntent.FLAG_UPDATE_CURRENT);
-  nm.notify(2,new Notification.Builder(c,"refresh").setSmallIcon(NotifyIcon.get(c)).setContentTitle("Scheduled refresh finished").setContentText(pages==1?"1 page added or updated":pages+" pages added or updated").setContentIntent(open).setAutoCancel(true).build());
+  nm.notify(2,new Notification.Builder(c,"refresh").setSmallIcon(NotifyIcon.get(c)).setContentTitle(Str.t(R.string.refresh_done)).setContentText(Str.q(R.plurals.pages_added,pages,pages)).setContentIntent(open).setAutoCancel(true).build());
  }catch(RuntimeException ignored){}}
 }

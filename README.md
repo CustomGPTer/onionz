@@ -26,7 +26,7 @@ Python 3, JDK 21 and the Android SDK (build tools 37.0.0, platform 37.2), on Lin
 cd Onionz
 python3 build.py
 python3 tests/run.py
-python3 ../.github/verify_apk.py Onionz.apk Onionz_0_2_2_beta1-unsigned.apk
+python3 ../.github/verify_apk.py Onionz.apk Onionz_0_2_3_beta1-unsigned.apk
 ```
 
 Without the private signing key in `signing/`, the build stops with an unsigned APK. The last line compares your build with an APK downloaded from torusapps.com or the Releases page.
@@ -53,6 +53,7 @@ Onionz finds and searches onion sites over Tor, on the phone itself, so no searc
 - **Limits:** Pages per crawl from 10 to unlimited, and a storage cap from 200 MB to 10 GB.
 - **Pause any time:** The queue is kept, so you pick up where you left off.
 - **Background or not:** Off by default. Optional refresh while charging on Wi-Fi.
+- **Eight languages:** English, French, Spanish, German, Portuguese (Brazil), Russian, Hindi and Simplified Chinese. It follows your phone, or pick one in Settings > Language.
 
 ### Privacy
 

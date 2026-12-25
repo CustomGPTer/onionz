@@ -21,7 +21,7 @@ for n in ['tor','sqlcipher','localbroadcast','sqlite']:
  with zipfile.ZipFile(ROOT/f'deps/{n}.aar') as z:z.extractall(ROOT/f'deps/{n}')
 libs=[ROOT/'deps'/n for n in ['jsoup.jar','okhttp.jar','okio.jar','jtorctl.jar','annotation.jar','sqlcipher/classes.jar','localbroadcast/classes.jar','sqlite/classes.jar']]
 run(BT/'aapt2','compile','--dir',ROOT/'res','-o',OUT/'resources.zip')
-run(BT/'aapt2','link','-o',OUT/'resources.apk','--manifest',ROOT/'AndroidManifest.xml','-I',PLATFORM,'--java',OUT/'generated','--min-sdk-version','29','--target-sdk-version','35','--version-code','5','--version-name','0.2.2-beta1',OUT/'resources.zip')
+run(BT/'aapt2','link','-o',OUT/'resources.apk','--manifest',ROOT/'AndroidManifest.xml','-I',PLATFORM,'--java',OUT/'generated','--min-sdk-version','29','--target-sdk-version','35','--version-code','6','--version-name','0.2.3-beta1',OUT/'resources.zip')
 classes=OUT/'classes';shutil.rmtree(classes,ignore_errors=True);classes.mkdir()
 sources=list((ROOT/'src').rglob('*.java'))+list((OUT/'generated').rglob('*.java'))+list(vendor.rglob('*.java'))
 run(JAVAC,'-source','11','-target','11','-encoding','UTF-8','-Xlint:-options','-classpath',os.pathsep.join(map(str,[PLATFORM]+libs)),'-d',classes,*sources)
@@ -39,13 +39,13 @@ with zipfile.ZipFile(OUT/'unsigned.apk','a',compression=zipfile.ZIP_DEFLATED) as
   for n in ['tor','sqlcipher']:
    p=ROOT/f'deps/{n}/jni/{abi}/lib{n}.so';z.write(p,f'lib/{abi}/{p.name}')
 run(BT/'zipalign','-f','-P','16','4',OUT/'unsigned.apk',OUT/'aligned.apk')
-apk=ROOT/'Onionz_0_2_2_beta1.apk'
+apk=ROOT/'Onionz_0_2_3_beta1.apk'
 # The release key is kept privately and is never published. Without it the
 # build stops here with an unsigned APK, which is enough to check that a
 # published release was built from this source (see .github/verify_apk.py).
 if not (ROOT/'signing/Onionz_Release.p12').exists():
- shutil.copyfile(OUT/'aligned.apk',ROOT/'Onionz_0_2_2_beta1-unsigned.apk')
- print('Unsigned APK:',ROOT/'Onionz_0_2_2_beta1-unsigned.apk');raise SystemExit(0)
+ shutil.copyfile(OUT/'aligned.apk',ROOT/'Onionz_0_2_3_beta1-unsigned.apk')
+ print('Unsigned APK:',ROOT/'Onionz_0_2_3_beta1-unsigned.apk');raise SystemExit(0)
 run(JAVA,'-jar',BT/'lib/apksigner.jar','sign','--ks',ROOT/'signing/Onionz_Release.p12','--ks-key-alias','onionz-release','--ks-pass','file:'+str(ROOT/'signing/password.txt'),'--v1-signing-enabled','true','--v2-signing-enabled','true','--v3-signing-enabled','true','--out',apk,OUT/'aligned.apk')
 with open(ROOT/'docs/apk-verification.txt','w') as f:subprocess.run([str(JAVA),'-jar',str(BT/'lib/apksigner.jar'),'verify','--verbose','--print-certs',str(apk)],check=True,stdout=f)
 with open(ROOT/'docs/alignment.txt','w') as f:subprocess.run([str(BT/'zipalign'),'-c','-P','16','-v','4',str(apk)],check=True,stdout=f)
